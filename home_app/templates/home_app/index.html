@@ -69,7 +69,29 @@
                         <a class="nav-link" href="post-details.html">Post Details</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="contact.html">Contact Us</a>
+                        {% if request.user.is_authenticated %}
+                            {% if request.user.firstname %}
+                                <div class="d-flex">
+                                    <a class="nav-link"
+                                       href="">{{ request.user.first_name }} {{ request.user.last_name }}</a>
+                                    <a class="nav-link">|</a>
+                                    <a class="nav-link" href="{% url 'account:logout' %}">Logout</a>
+                                </div>
+                            {% else %}
+                                <div class="d-flex">
+                                    <a class="nav-link"
+                                       href="">{{ request.user.username }} |</a>
+                                    <a></a>
+                                    <a class="nav-link" href="{% url 'account:logout' %}">Logout</a>
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="d-flex">
+                                <a class="nav-link" href="{% url 'account:login' %}">Login</a>
+                                <a class="nav-link">|</a>
+                                <a class="nav-link" href="{% url 'account:register' %}">Register</a>
+                            </div>
+                        {% endif %}
                     </li>
                 </ul>
             </div>
@@ -182,30 +204,6 @@
     </div>
 </div>
 <!-- Banner Ends Here -->
-
-<section class="call-to-action">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="main-content">
-                    <div class="row">
-                        <div class="col-lg-8">
-                            <span>Stand Blog HTML5 Template</span>
-                            <h4>Creative HTML Template For Bloggers!</h4>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="main-button">
-                                <a rel="nofollow" href="https://templatemo.com/tm-551-stand-blog" target="_parent">Download
-                                    Now!</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 
 <section class="blog-posts">
     <div class="container">
